@@ -1,0 +1,528 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plates Hotel · Nagercoil</title><meta name="description" content="Plates Hotel multi-cuisine restaurant management demo — Nagercoil">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+:root{--bg:#f8f6f2;--card:#fff;--ink:#17251f;--mut:#6b7a72;--line:#e5ded2;--em:#20483d;--em2:#16312a;--gold:#a88f56;--gold2:#d8ccaf;--red:#9e554d;--amber:#917245;--soft:#eef5f1;--rad:16px;--shadow:0 8px 28px rgba(60,45,10,.09)}
+body.dark{--bg:#0e1713;--card:#16241e;--ink:#efebe0;--mut:#a9b8ae;--line:#2a3d34;--em:#478b74;--em2:#20483d;--soft:#1b2f27;--gold2:#352e1d;--shadow:0 8px 28px rgba(0,0,0,.4)}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+h1,h2,h3,.brand{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{background:var(--em);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.gold{background:linear-gradient(135deg,#af9c5c,#88723b);color:#fff}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.danger{background:var(--red)}.btn.sm{padding:7px 11px;min-height:38px;font-size:13px;border-radius:10px}.btn:disabled{opacity:.5}
+.inp,select.inp,textarea.inp{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px}
+label{font-size:12px;font-weight:700;color:var(--mut);display:block;margin:0 0 5px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;box-shadow:var(--shadow)}
+.mut{color:var(--mut)}.small{font-size:12.5px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.grow{flex:1;min-width:0}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--em)}
+.badge.gold{background:var(--gold2);color:var(--amber)}.badge.red{background:#e5c8c4;color:var(--red)}.badge.grey{background:var(--soft);color:var(--mut)}
+/* login */
+#login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(900px 500px at 85% -10%,#d8ccaf,transparent),radial-gradient(700px 500px at -10% 110%,#d9e9df,transparent),var(--bg)}
+body.dark #login{background:radial-gradient(900px 500px at 85% -10%,#352e1d,transparent),var(--bg)}
+.loginBox{width:100%;max-width:460px}.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--em),var(--em2));color:#d8ccaf;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;border:2px solid var(--gold)}
+.roleGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.roleBtn{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;min-height:76px}
+.roleBtn b{display:block;font-size:15px}.roleBtn span{font-size:12px;color:var(--mut)}.roleBtn.sel{border-color:var(--gold);background:var(--gold2)}
+/* app shell */
+#app{display:none;min-height:100dvh}
+.side{position:fixed;inset:0 auto 0 0;width:232px;background:linear-gradient(180deg,var(--em2),#10241e);color:#eaf3ee;padding:20px 14px;display:flex;flex-direction:column;gap:4px;z-index:30}
+.side .brand{font-size:21px;font-weight:800;color:#fff}.side .sub{color:#bcd6c9;font-size:12px;margin-bottom:16px}
+.navBtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#d8e8de;padding:11px 12px;border-radius:11px;font-weight:600;min-height:44px}
+.navBtn.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 3px 0 var(--gold)}
+.main{margin-left:232px;padding:20px 22px 40px;max-width:1280px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.top h1{font-size:24px}.iconBtn{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:44px;min-height:44px;padding:8px 12px;font-weight:700}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,1fr)}.cols2{grid-template-columns:1.4fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}
+.kpi .v{font-size:26px;font-weight:800;font-family:"Plus Jakarta Sans"}.kpi .t{color:var(--mut);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.barRow{display:grid;grid-template-columns:118px 1fr 74px;gap:9px;align-items:center;margin:8px 0;font-size:13px}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--em),var(--gold))}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:8px 6px;border-bottom:1px solid var(--line)}td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tblWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 15px;font-weight:700;min-height:42px}.tab.on{background:var(--em);color:#fff;border-color:var(--em)}
+/* POS */
+.posWrap{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.menuGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;box-shadow:var(--shadow);min-height:118px}
+.dish:active{transform:scale(.98)}.dish .emo{font-size:30px}.dish b{display:block;margin:6px 0 2px;font-size:14px;line-height:1.3}
+.cart{position:sticky;top:16px}.cartLine{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:800}
+.totRow{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}.totRow.grand{font-size:18px;font-weight:800;border-top:2px solid var(--gold);margin-top:6px;padding-top:9px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+/* tables */
+.tableGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.tbl{border-radius:16px;padding:16px;text-align:left;border:2px solid var(--line);background:var(--card);min-height:118px}
+.tbl.free{border-color:#a5cdb8}.tbl.occupied{border-color:var(--gold);background:var(--gold2)}.tbl.billed{border-color:#d3a8a2;background:#e5cbc6}
+body.dark .tbl.billed{background:#392421}.tbl b{font-size:19px}
+/* modal / toast / bottom nav */
+.overlay{position:fixed;inset:0;background:rgba(10,25,18,.55);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.overlay.open{display:flex}.modal{background:var(--card);border-radius:20px;width:100%;max-width:560px;max-height:calc(100dvh - 24px);overflow-y:auto;padding:20px}
+.modal h2{font-size:19px;margin-bottom:12px}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formGrid .full{grid-column:1/-1}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;background:var(--em2);color:#fff;padding:12px 18px;border-radius:13px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.bottomNav{display:none}
+.deptCard{border-top:5px solid var(--gold)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600}.chk input{width:20px;height:20px;accent-color:var(--em)}
+#printArea{display:none}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.cols2,.cols3{grid-template-columns:1fr}.posWrap{grid-template-columns:1fr}.cart{position:static}}
+@media(max-width:760px){
+.side{display:none}.main{margin:0;padding:14px 13px 104px}.top h1{font-size:20px}
+.bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottomNav button{flex:1;background:none;border:0;font-size:10.5px;font-weight:700;color:var(--mut);min-height:52px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 1px}
+.bottomNav button .ic{font-size:19px}.bottomNav button.on{color:var(--em);background:var(--soft)}
+.menuGrid{grid-template-columns:1fr 1fr}.tableGrid{grid-template-columns:1fr 1fr}.formGrid{grid-template-columns:1fr}.f3{grid-template-columns:1fr 1fr 1fr}
+.barRow{grid-template-columns:92px 1fr 64px}.kpi .v{font-size:21px}.card{padding:14px}
+.overlay{align-items:flex-end;padding:8px}.modal{max-height:calc(100dvh - 16px);padding:17px}
+}
+@media(max-width:360px){.menuGrid{grid-template-columns:1fr 1fr;gap:8px}.dish{padding:10px}.roleGrid{grid-template-columns:1fr 1fr}.f2{grid-template-columns:1fr}.f3{grid-template-columns:1fr}}
+@media print{body>*{display:none!important}#printArea{display:block!important;font-family:monospace;font-size:12px;width:76mm;margin:0 auto;color:#000}#printArea table{font-size:12px}@page{size:80mm auto;margin:3mm}}
+</style><style>/* mature muted polish */html,body{overflow-x:clip}img,svg,video{max-width:100%}@media(max-width:420px){.card{border-radius:14px}}</style></head><body>
+<div id="login"></div>
+<div id="app"><aside class="side" id="side"></aside><main class="main" id="main"></main><nav class="bottomNav" id="bnav"></nav></div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div id="toast"></div><div id="printArea"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"), uid=p=>p+Math.random().toString(36).slice(2,9);
+const todayStr=(off=0)=>{const d=new Date();d.setDate(d.getDate()-off);return d.toISOString().slice(0,10)};
+const fmtD=s=>new Date(s+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2600)}
+/* ---------- seed ---------- */
+function seed(){
+ const depts=[
+  {id:"d-ind",name:"Indian",color:"#20483d",head:"Chef Murugan",desc:"South & North Indian favourites, biryanis and tandoor"},
+  {id:"d-chi",name:"Chinese",color:"#9e554d",head:"Chef Li Wei",desc:"Wok-tossed noodles, fried rice and Manchurian"},
+  {id:"d-jap",name:"Japanese",color:"#7b4e88",head:"Chef Kenji",desc:"Sushi, ramen and donburi bowls"},
+  {id:"d-ara",name:"Arabian",color:"#917245",head:"Chef Khalid",desc:"Shawarma, mandi, grills and mezze"}];
+ const M=(n,d,c,p,v,e)=>({id:uid("m"),name:n,dept:d,cat:c,price:p,veg:v,emo:e,avail:true});
+ const menu=[
+  M("Chicken Biryani","d-ind","Biryani",280,false,"🍗"),M("Mutton Biryani","d-ind","Biryani",380,false,"🍖"),M("Veg Biryani","d-ind","Biryani",200,true,"🍚"),
+  M("Butter Chicken + Naan","d-ind","Main Course",340,false,"🧈"),M("Paneer Butter Masala","d-ind","Main Course",260,true,"🧀"),M("Masala Dosa","d-ind","Tiffin",120,true,"🥞"),M("Filter Coffee","d-ind","Beverage",60,true,"☕"),
+  M("Hakka Noodles Chicken","d-chi","Noodles",220,false,"🍜"),M("Veg Fried Rice","d-chi","Rice",180,true,"🍛"),M("Chicken Manchurian","d-chi","Starter",240,false,"🍗"),
+  M("Schezwan Noodles","d-chi","Noodles",210,true,"🌶️"),M("Spring Rolls (6 pc)","d-chi","Starter",160,true,"🥟"),M("Sweet Corn Soup","d-chi","Soup",140,true,"🍲"),M("Chilli Chicken Dry","d-chi","Starter",260,false,"🔥"),
+  M("Salmon Sushi (8 pc)","d-jap","Sushi",520,false,"🍣"),M("Veg Maki Roll (8 pc)","d-jap","Sushi",320,true,"🍙"),M("Chicken Ramen","d-jap","Ramen",380,false,"🍜"),
+  M("Veg Ramen","d-jap","Ramen",320,true,"🍥"),M("Teriyaki Chicken Bowl","d-jap","Donburi",360,false,"🍱"),M("Miso Soup","d-jap","Soup",180,true,"🥣"),M("Prawn Tempura","d-jap","Starter",420,false,"🍤"),
+  M("Chicken Shawarma Roll","d-ara","Shawarma",180,false,"🌯"),M("Chicken Mandi (Quarter)","d-ara","Mandi",320,false,"🍗"),M("Mutton Mandi","d-ara","Mandi",460,false,"🍖"),
+  M("Falafel Wrap","d-ara","Wrap",170,true,"🧆"),M("Hummus + Pita","d-ara","Mezze",220,true,"🫓"),M("Al Faham Chicken (Half)","d-ara","Grill",340,false,"🔥"),M("Mint Lime Cooler","d-ara","Beverage",90,true,"🍹")];
+ const tables=Array.from({length:16},(_,i)=>({id:"t"+(i+1),name:"T"+(i+1),seats:i<8?4:(i<13?6:8),status:i===2||i===5?"occupied":(i===8?"billed":"free"),holdId:null,billId:null}));
+ const I=(n,d,q,u,c,s,exp,min)=>({id:uid("i"),name:n,dept:d,qty:q,unit:u,cost:c,supplier:s,expiry:todayStr(-exp),min:min});
+ const inventory=[
+  I("Basmati Rice","d-ind",85,"kg",92,"Nagercoil Wholesale Foods",120,20),I("Chicken (fresh)","d-ind",18,"kg",240,"Kanyakumari Poultry",2,15),I("Paneer","d-ind",6,"kg",340,"Aavin Distributor",4,8),
+  I("Cooking Oil","d-ind",40,"L",135,"Nagercoil Wholesale Foods",90,10),I("Mutton","d-ind",9,"kg",720,"Kanyakumari Meats",3,10),I("Coffee Powder","d-ind",4,"kg",480,"Coorg Traders",60,2),
+  I("Hakka Noodles","d-chi",30,"kg",110,"Asia Mart Chennai",45,10),I("Soy Sauce","d-chi",12,"L",160,"Asia Mart Chennai",180,4),I("Schezwan Sauce","d-chi",3,"L",210,"Asia Mart Chennai",20,5),
+  I("Spring Roll Sheets","d-chi",8,"pack",95,"Asia Mart Chennai",15,3),I("Corn Flour","d-chi",10,"kg",70,"Nagercoil Wholesale Foods",90,4),I("Chilli Sauce","d-chi",7,"L",140,"Asia Mart Chennai",120,3),
+  I("Sushi Rice","d-jap",22,"kg",260,"Tokyo Foods India",90,8),I("Salmon Fillet","d-jap",5,"kg",1450,"Blue Ocean Seafoods",2,6),I("Nori Sheets","d-jap",14,"pack",320,"Tokyo Foods India",150,5),
+  I("Ramen Noodles","d-jap",16,"kg",240,"Tokyo Foods India",60,6),I("Miso Paste","d-jap",4,"kg",520,"Tokyo Foods India",75,2),I("Prawns","d-jap",7,"kg",680,"Blue Ocean Seafoods",3,5),
+  I("Kuboos / Pita Bread","d-ara",120,"pc",9,"Arabian Bakery Nagercoil",3,40),I("Shawarma Chicken Mix","d-ara",14,"kg",290,"Kanyakumari Poultry",2,10),I("Mandi Rice","d-ara",48,"kg",105,"Nagercoil Wholesale Foods",100,15),
+  I("Tahini","d-ara",5,"kg",430,"Gulf Imports Kochi",80,3),I("Chickpeas","d-ara",18,"kg",95,"Nagercoil Wholesale Foods",140,6),I("Mint Leaves","d-ara",2,"kg",120,"Local Market",1,3)];
+ const customers=[["Anitha Raj","9876543210"],["Mohammed Rizwan","9843012345"],["Priya Nair","9443123456"],["David Samuel","9789012345"],["Kavitha M","9629012345"],["Arun Kumar","9842112345"],["Fathima Shirin","9894512345"],["Walk-in Guest",""]];
+ const cust=customers.map(c=>({id:uid("c"),name:c[0],mobile:c[1],points:0,visits:0,spent:0}));
+ const staff=[
+  {id:uid("s"),name:"Raiyan (Owner)",role:"Admin",mobile:"9000000001",perms:["dashboard","pos","tables","bills","menu","departments","inventory","customers","staff","expenses","reports"]},
+  {id:uid("s"),name:"Selvi R",role:"Cashier",mobile:"9000000002",perms:["dashboard","pos","tables","bills","customers","reports"]},
+  {id:uid("s"),name:"Bala Murugan",role:"Storeroom",mobile:"9000000003",perms:["dashboard","inventory","departments"]},
+  {id:uid("s"),name:"Jegan K",role:"Waiter",mobile:"9000000004",perms:["dashboard","tables","pos","bills"]},
+  {id:uid("s"),name:"Nisha F",role:"Waiter",mobile:"9000000005",perms:["dashboard","tables","pos","bills"]},
+  {id:uid("s"),name:"Deepak S",role:"Cashier",mobile:"9000000006",perms:["dashboard","pos","tables","bills","customers","reports"]}];
+ const expenses=[["Vegetables & provisions","Provisions",4200,0],["Chicken & mutton purchase","Provisions",6800,1],["Electricity bill","Utilities",5400,3],["Staff advance","Salaries",10000,5],["Gas cylinders (4)","Utilities",3800,6],["Packaging materials","Supplies",1650,8],["Seafood purchase","Provisions",5200,2],["Cleaning supplies","Supplies",980,4]]
+  .map(e=>({id:uid("e"),name:e[0],cat:e[1],amount:e[2],date:todayStr(e[3]),note:"Demo entry"}));
+ /* seeded bills: deterministic */
+ let seedN=42;const rnd=()=>{seedN=(seedN*1103515245+12345)%2147483648;return seedN/2147483648};
+ const bills=[];let billNo=1001;
+ const weights=menu.map((m,i)=>i%7===0?5:(i%3===0?3:1)); /* uneven popularity for ranking */
+ for(let day=29;day>=0;day--){const count=day===0?7:(3+Math.floor(rnd()*5));
+  for(let k=0;k<count;k++){const nItems=1+Math.floor(rnd()*3),items=[];
+   for(let j=0;j<nItems;j++){let tot=weights.reduce((a,b)=>a+b,0),r=rnd()*tot,idx=0;while(r>weights[idx]){r-=weights[idx];idx++}
+    const m=menu[idx],ex=items.find(x=>x.id===m.id);if(ex)ex.qty+=1+Math.floor(rnd()*2);else items.push({id:m.id,name:m.name,dept:m.dept,price:m.price,qty:1+Math.floor(rnd()*2)});}
+   const sub=items.reduce((a,x)=>a+x.price*x.qty,0),disc=rnd()<.15?Math.round(sub*.05):0,taxable=sub-disc,gst=Math.round(taxable*.05);
+   const total=taxable+gst,mode=["Cash","UPI","UPI","Card"][Math.floor(rnd()*4)],cu=cust[Math.floor(rnd()*cust.length)];
+   const b={id:uid("b"),no:billNo++,date:todayStr(day),time:(11+Math.floor(rnd()*10))+":"+(rnd()<.5?"15":"45"),items,sub,disc,gst,total,pay:{Cash:mode==="Cash"?total:0,UPI:mode==="UPI"?total:0,Card:mode==="Card"?total:0},
+    table:rnd()<.3?"Takeaway":"T"+(1+Math.floor(rnd()*16)),customer:cu.name,mobile:cu.mobile,status:"Completed",by:"Selvi R"};
+   bills.push(b);cu.visits++;cu.spent+=total;cu.points+=Math.floor(total/100);}}
+ /* one billed table awaiting payment */
+ const pend={id:uid("b"),no:billNo++,date:todayStr(0),time:"19:05",items:[{id:menu[21].id,name:menu[21].name,dept:"d-ara",price:320,qty:2},{id:menu[27].id,name:menu[27].name,dept:"d-ara",price:90,qty:2}],sub:820,disc:0,gst:41,total:861,pay:{Cash:0,UPI:0,Card:0},table:"T9",customer:"Mohammed Rizwan",mobile:"9843012345",status:"Billed",by:"Selvi R"};
+ bills.push(pend);tables[8].billId=pend.id;
+ const holds=[{id:uid("h"),table:"T3",customer:"Anitha Raj",mobile:"9876543210",items:[{id:menu[0].id,name:menu[0].name,dept:"d-ind",price:280,qty:2},{id:menu[6].id,name:menu[6].name,dept:"d-ind",price:60,qty:2}],at:"18:40"},
+              {id:uid("h"),table:"T6",customer:"Priya Nair",mobile:"9443123456",items:[{id:menu[14].id,name:menu[14].name,dept:"d-jap",price:520,qty:1},{id:menu[19].id,name:menu[19].name,dept:"d-jap",price:180,qty:2}],at:"18:55"}];
+ tables[2].holdId=holds[0].id;tables[5].holdId=holds[1].id;
+ const moves=inventory.slice(0,10).map((it,i)=>({id:uid("v"),item:it.name,dept:it.dept,type:i%3===2?"Out":"In",qty:i%3===2?2:10,unit:it.unit,date:todayStr(i%5),note:i%3===2?"Issued to department":"Supplier delivery",by:"Bala Murugan"}));
+ return{depts,menu,tables,inventory,bills,customers:cust,staff,expenses,holds,moves,billSeq:billNo};
+}
+let DB;try{DB=JSON.parse(localStorage.getItem("platez_v2"))||seed()}catch(e){DB=seed()}
+const save=()=>localStorage.setItem("platez_v2",JSON.stringify(DB));save();
+const deptName=id=>(DB.depts.find(d=>d.id===id)||{}).name||"—";
+const deptColor=id=>(DB.depts.find(d=>d.id===id)||{}).color||"#20483d";
+/* ---------- auth / roles ---------- */
+const MODULES=[["dashboard","🏠","Dashboard"],["pos","🧾","POS / Billing"],["tables","🪑","Tables"],["bills","📄","Bills"],["menu","🍽️","Menu"],["departments","🏬","Departments"],["inventory","📦","Inventory"],["customers","👥","Customers"],["staff","🧑‍💼","Staff"],["expenses","💸","Expenses"],["reports","📊","Reports"]];
+const ROLES={Admin:{emo:"👑",desc:"Full access + departments & staff",mods:MODULES.map(m=>m[0])},
+ Cashier:{emo:"💳",desc:"POS, billing, tables, customers, reports",mods:["dashboard","pos","tables","bills","customers","reports"]},
+ Storeroom:{emo:"📦",desc:"Inventory & department stock",mods:["dashboard","inventory","departments"]},
+ Waiter:{emo:"🛎️",desc:"Tables & orders (POS view)",mods:["dashboard","tables","pos","bills"]}};
+let user=null,view="dashboard",selRole="Admin";
+let pos={dept:"all",q:"",cart:[],table:"Takeaway",cust:"",mobile:"",disc:0,pay:{Cash:"",UPI:"",Card:""}};
+let invDept="all",menuQ="",menuDept="all",rep={period:"monthly",from:todayStr(29),to:todayStr(0)};
+if(localStorage.getItem("platez_theme")==="dark")document.body.classList.add("dark");
+function renderLogin(){
+ $("#app").style.display="none";$("#login").style.display="flex";
+ $("#login").innerHTML=`<div class="loginBox"><div class="logo">🍽️</div>
+ <h1 style="text-align:center;font-size:30px">Plates Hotel</h1>
+ <p class="mut" style="text-align:center">Multi-cuisine hotel restaurant · Nagercoil<br>Indian · Chinese · Japanese · Arabian</p>
+ <div class="card" style="margin-top:18px"><label>Choose your role (demo)</label>
+ <div class="roleGrid">${Object.entries(ROLES).map(([r,v])=>`<button class="roleBtn ${selRole===r?"sel":""}" onclick="selRole='${r}';renderLogin()"><span style="font-size:24px">${v.emo}</span><b>${r}</b><span>${v.desc}</span></button>`).join("")}</div>
+ <label>Password</label><input class="inp" id="pw" type="password" value="demo1234" autocomplete="off">
+ <button class="btn gold" style="width:100%;margin-top:14px" onclick="doLogin()">Login as ${selRole} →</button>
+ <p class="small mut" style="text-align:center;margin-top:10px">Demo password for all roles: <b>demo1234</b> · Sample data only</p></div>
+ <p class="small mut" style="text-align:center;margin-top:12px"><button class="iconBtn" onclick="toggleTheme()">🌙 / ☀️ Theme</button></p></div>`;
+ $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
+}
+function doLogin(){if($("#pw").value!=="demo1234"){toast("Wrong password — use demo1234");return}
+ user={role:selRole,name:({Admin:"Raiyan (Owner)",Cashier:"Selvi R",Storeroom:"Bala Murugan",Waiter:"Jegan K"})[selRole]};
+ $("#login").style.display="none";$("#app").style.display="block";view="dashboard";render();}
+function logout(){user=null;renderLogin()}
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("platez_theme",document.body.classList.contains("dark")?"dark":"light");if(user)render();else renderLogin()}
+const can=m=>user&&ROLES[user.role].mods.includes(m);
+function render(){
+ if(!can(view))view=ROLES[user.role].mods[0];
+ const mods=MODULES.filter(m=>can(m[0]));
+ $("#side").innerHTML=`<div class="brand">🍽️ Plates Hotel</div><div class="sub">Nagercoil · Demo data</div>
+  ${mods.map(m=>`<button class="navBtn ${view===m[0]?"on":""}" onclick="go('${m[0]}')"><span>${m[1]}</span>${m[2]}</button>`).join("")}
+  <div style="flex:1"></div><div class="small" style="color:#bcd6c9;padding:8px 12px">${esc(user.name)}<br><b style="color:#d8ccaf">${user.role}</b></div>
+  <button class="navBtn" onclick="toggleTheme()">🌙 Dark / Light</button><button class="navBtn" onclick="logout()">↩ Logout</button>`;
+ const primary=mods.slice(0,4);
+ $("#bnav").innerHTML=primary.map(m=>`<button class="${view===m[0]?"on":""}" onclick="go('${m[0]}')"><span class="ic">${m[1]}</span>${m[2].split(" ")[0]}</button>`).join("")
+  +`<button onclick="moreSheet()"><span class="ic">☰</span>More</button>`;
+ const titles={dashboard:"Dashboard",pos:"POS / Billing",tables:"Tables",bills:"Bills",menu:"Menu",departments:"Departments",inventory:"Inventory — Storeroom",customers:"Customers",staff:"Staff & Permissions",expenses:"Expenses",reports:"Reports"};
+ $("#main").innerHTML=`<div class="top"><div><h1>${titles[view]}</h1><div class="small mut">Plates Hotel, Nagercoil · ${user.role} · demo sample data</div></div>
+  <div class="row"><button class="iconBtn" onclick="toggleTheme()" aria-label="Theme">🌙</button><button class="iconBtn" onclick="logout()">Logout</button></div></div><div id="view"></div>`;
+ ({dashboard:vDashboard,pos:vPOS,tables:vTables,bills:vBills,menu:vMenu,departments:vDepts,inventory:vInv,customers:vCust,staff:vStaff,expenses:vExp,reports:vReports})[view]();
+ window.scrollTo(0,0);
+}
+function go(v){view=v;closeModal();render()}
+function moreSheet(){openModal(`<h2>All modules</h2><div class="grid" style="grid-template-columns:1fr 1fr">${MODULES.filter(m=>can(m[0])).map(m=>`<button class="btn ghost" onclick="go('${m[0]}')">${m[1]} ${m[2]}</button>`).join("")}</div>
+ <button class="btn ghost" style="width:100%;margin-top:12px" onclick="resetDemo()">↺ Reset demo data</button>`)}
+function resetDemo(){if(confirm("Reset all demo data to the original sample?")){DB=seed();save();pos.cart=[];closeModal();render();toast("Demo data reset ✓")}}
+/* modal helpers */
+function openModal(html){$("#modal").innerHTML=html;$("#overlay").classList.add("open")}
+function closeModal(){$("#overlay").classList.remove("open")}
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal()});
+const fld=(id,label,val="",type="text",extra="")=>`<div><label>${label}</label><input class="inp" id="f_${id}" type="${type}" value="${esc(val)}" ${extra}></div>`;
+const selFld=(id,label,opts,val)=>`<div><label>${label}</label><select class="inp" id="f_${id}">${opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(val)?"selected":""}>${esc(o[1])}</option>`).join("")}</select></div>`;
+const fv=id=>{const e=$("#f_"+id);return e?e.value.trim():""};
+const formBtns=(fn,label="Save")=>`<div class="row" style="margin-top:16px"><button class="btn grow" onclick="${fn}">${label}</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`;
+function bars(rows){const max=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="barRow"><span class="grow" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r[0])}">${esc(r[0])}</span><span class="bar"><i style="width:${Math.round(r[1]/max*100)}%${r[2]?";background:"+r[2]:""}"></i></span><b style="text-align:right">${r[3]||r[1]}</b></div>`).join("")}
+const doneBills=()=>DB.bills.filter(b=>b.status==="Completed");
+/* ---------- Dashboard ---------- */
+function vDashboard(){
+ const t=todayStr(0),tb=doneBills().filter(b=>b.date===t),sales=tb.reduce((a,b)=>a+b.total,0);
+ const low=DB.inventory.filter(i=>i.qty<=i.min),expSoon=DB.inventory.filter(i=>i.expiry<=todayStr(-7));
+ const deptSales=DB.depts.map(d=>{let rev=0,ord=new Set();doneBills().forEach(b=>b.items.forEach(x=>{if(x.dept===d.id){rev+=x.price*x.qty;ord.add(b.id)}}));return[d.name,rev,d.color,inr(rev)]});
+ const food={};doneBills().forEach(b=>b.items.forEach(x=>food[x.name]=(food[x.name]||0)+x.qty));
+ const top=Object.entries(food).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,q])=>[n,q,null,q+" sold"]);
+ $("#view").innerHTML=`
+ <div class="grid kpis">
+  <div class="card kpi"><div class="t">Sales today</div><div class="v">${inr(sales)}</div><div class="small mut">${tb.length} bills completed</div></div>
+  <div class="card kpi"><div class="t">Average bill</div><div class="v">${inr(tb.length?sales/tb.length:0)}</div><div class="small mut">incl. 5% GST</div></div>
+  <div class="card kpi"><div class="t">Tables busy</div><div class="v">${DB.tables.filter(x=>x.status!=="free").length} / ${DB.tables.length}</div><div class="small mut">occupied + billed</div></div>
+  <div class="card kpi"><div class="t">Low stock alerts</div><div class="v" style="color:var(--red)">${low.length}</div><div class="small mut">${expSoon.length} expiring within 7 days</div></div></div>
+ <div class="grid cols2" style="margin-top:14px">
+  <div class="card"><h3>Department sales (all demo period)</h3><div style="margin-top:10px">${bars(deptSales)}</div>
+   <div class="row" style="margin-top:12px">${can("pos")?`<button class="btn gold" onclick="go('pos')">🧾 New bill</button>`:""}${can("reports")?`<button class="btn ghost" onclick="go('reports')">📊 Reports</button>`:""}${can("inventory")?`<button class="btn ghost" onclick="go('inventory')">📦 Stock entry</button>`:""}</div></div>
+  <div class="card"><h3>🏆 Top selling foods</h3><div style="margin-top:10px">${bars(top)}</div></div></div>
+ <div class="grid cols2" style="margin-top:14px">
+  <div class="card"><h3>Recent bills</h3><div class="tblWrap"><table><tr><th>Bill</th><th>Customer</th><th>Table</th><th>Total</th><th>Status</th></tr>
+   ${[...DB.bills].sort((a,b)=>b.no-a.no).slice(0,6).map(b=>`<tr><td>#${b.no}<br><span class="mut small">${fmtD(b.date)}</span></td><td>${esc(b.customer)}</td><td>${esc(b.table)}</td><td><b>${inr(b.total)}</b></td><td><span class="badge ${b.status==="Completed"?"":"gold"}">${b.status}</span></td></tr>`).join("")}</table></div></div>
+  <div class="card"><h3>⚠️ Alerts</h3>${[...low.map(i=>`<p style="margin:8px 0">🔻 <b>${esc(i.name)}</b> (${deptName(i.dept)}) — only ${i.qty} ${i.unit} left (min ${i.min})</p>`),
+   ...expSoon.map(i=>`<p style="margin:8px 0">⏳ <b>${esc(i.name)}</b> expires ${fmtD(i.expiry)}</p>`)].slice(0,7).join("")||'<p class="mut">No alerts 🎉</p>'}
+   <button class="btn ghost sm" style="margin-top:8px" onclick="resetDemo()">↺ Reset demo data</button></div></div>`;
+}
+/* ---------- POS ---------- */
+function cartTotals(){const sub=pos.cart.reduce((a,x)=>a+x.price*x.qty,0),disc=Math.min(pos.disc||0,sub),taxable=sub-disc,gst=Math.round(taxable*.05);return{sub,disc,taxable,gst,total:taxable+gst}}
+function vPOS(){
+ const items=DB.menu.filter(m=>m.avail&&(pos.dept==="all"||m.dept===pos.dept)&&(m.name+" "+m.cat).toLowerCase().includes(pos.q.toLowerCase()));
+ const T=cartTotals(),paid=(+pos.pay.Cash||0)+(+pos.pay.UPI||0)+(+pos.pay.Card||0);
+ $("#view").innerHTML=`<div class="posWrap"><div>
+  <input class="inp" placeholder="🔍 Search dish…" value="${esc(pos.q)}" oninput="pos.q=this.value;vPOS();const e=document.querySelector('#view .inp');e.focus();e.setSelectionRange(e.value.length,e.value.length)" style="margin-bottom:10px">
+  <div class="tabs"><button class="tab ${pos.dept==="all"?"on":""}" onclick="pos.dept='all';vPOS()">All</button>
+  ${DB.depts.map(d=>`<button class="tab ${pos.dept===d.id?"on":""}" onclick="pos.dept='${d.id}';vPOS()">${esc(d.name)}</button>`).join("")}</div>
+  <div class="menuGrid" style="margin-top:8px">${items.map(m=>`<button class="dish" onclick="addCart('${m.id}')"><span class="emo">${m.emo}</span><b>${esc(m.name)}</b>
+   <span class="small mut">${deptName(m.dept)} · ${esc(m.cat)} · ${m.veg?"🟢 Veg":"🔴 Non-veg"}</span><br><b style="color:var(--em)">${inr(m.price)}</b> <span class="badge gold">+ Add</span></button>`).join("")||'<p class="mut">No dishes found.</p>'}</div>
+  ${DB.holds.length?`<div class="card" style="margin-top:14px"><h3>⏸ Held orders (${DB.holds.length})</h3>${DB.holds.map(h=>`<div class="row spread" style="padding:8px 0;border-bottom:1px dashed var(--line)"><span><b>${esc(h.table)}</b> · ${esc(h.customer)} · ${h.items.reduce((a,x)=>a+x.qty,0)} items · ${inr(h.items.reduce((a,x)=>a+x.price*x.qty,0))} <span class="mut small">${h.at}</span></span><button class="btn sm" onclick="recallHold('${h.id}')">Recall</button></div>`).join("")}</div>`:""}
+ </div>
+ <div class="card cart"><h3>🧾 Current order</h3>
+  <div class="f2" style="margin:12px 0"><div><label>Table / Takeaway</label><select class="inp" onchange="pos.table=this.value">
+   <option ${pos.table==="Takeaway"?"selected":""}>Takeaway</option>${DB.tables.map(t=>`<option ${pos.table===t.name?"selected":""}>${t.name}</option>`).join("")}</select></div>
+   <div><label>Discount ₹</label><input class="inp" type="number" min="0" value="${pos.disc||""}" placeholder="0" onchange="pos.disc=+this.value||0;vPOS()"></div>
+   <div><label>Customer name</label><input class="inp" value="${esc(pos.cust)}" placeholder="Walk-in Guest" onchange="pos.cust=this.value"></div>
+   <div><label>Mobile</label><input class="inp" inputmode="tel" value="${esc(pos.mobile)}" placeholder="98XXXXXXXX" onchange="pos.mobile=this.value"></div></div>
+  ${pos.cart.length?pos.cart.map((x,i)=>`<div class="cartLine"><div class="grow"><b>${esc(x.name)}</b><br><span class="small mut">${deptName(x.dept)} · ${inr(x.price)}</span></div>
+   <div class="qty"><button onclick="chgQty(${i},-1)">−</button><b>${x.qty}</b><button onclick="chgQty(${i},1)">+</button></div><b>${inr(x.price*x.qty)}</b></div>`).join("")
+   :'<p class="mut" style="padding:14px 0">Tap a dish to add it. Order → bill → payment → completed.</p>'}
+  <div style="margin-top:10px"><div class="totRow"><span>Subtotal</span><span>${inr(T.sub)}</span></div>
+  ${T.disc?`<div class="totRow"><span>Discount</span><span>−${inr(T.disc)}</span></div>`:""}
+  <div class="totRow"><span>CGST 2.5% + SGST 2.5%</span><span>${inr(T.gst)}</span></div>
+  <div class="totRow grand"><span>Total</span><span>${inr(T.total)}</span></div></div>
+  ${user.role!=="Waiter"?`<label style="margin-top:12px">Split payment (Cash / UPI / Card)</label><div class="f3">
+   ${["Cash","UPI","Card"].map(m=>`<input class="inp" type="number" min="0" placeholder="${m} ₹" value="${pos.pay[m]}" onchange="pos.pay['${m}']=this.value;vPOS()">`).join("")}</div>
+   <p class="small ${paid>=T.total&&T.total?"":"mut"}" style="margin:7px 0">${T.total?(paid>=T.total?"✅ Paid "+inr(paid)+(paid>T.total?" · Change "+inr(paid-T.total):""):"Balance to collect: "+inr(T.total-paid)):""}</p>
+   <button class="btn gold" style="width:100%" onclick="checkout()" ${!pos.cart.length?"disabled":""}>💳 Collect payment & complete</button>`
+  :`<p class="small mut" style="margin:10px 0">Waiter view: hold the order — cashier collects payment.</p>`}
+  <div class="row" style="margin-top:10px"><button class="btn ghost grow" onclick="holdOrder()" ${!pos.cart.length?"disabled":""}>⏸ Hold order</button>
+  <button class="btn ghost" onclick="pos.cart=[];pos.disc=0;pos.pay={Cash:'',UPI:'',Card:''};vPOS()">Clear</button></div>
+ </div></div>`;
+}
+function addCart(id){const m=DB.menu.find(x=>x.id===id),ex=pos.cart.find(x=>x.id===id);if(ex)ex.qty++;else pos.cart.push({id:m.id,name:m.name,dept:m.dept,price:m.price,qty:1});vPOS();toast(m.name+" added")}
+function chgQty(i,d){pos.cart[i].qty+=d;if(pos.cart[i].qty<1)pos.cart.splice(i,1);vPOS()}
+function holdOrder(){if(!pos.cart.length)return;const h={id:uid("h"),table:pos.table,customer:pos.cust||"Walk-in Guest",mobile:pos.mobile,items:JSON.parse(JSON.stringify(pos.cart)),at:new Date().toTimeString().slice(0,5)};
+ DB.holds.push(h);const t=DB.tables.find(x=>x.name===pos.table);if(t){t.status="occupied";t.holdId=h.id}
+ pos.cart=[];pos.cust="";pos.mobile="";save();render();toast("Order held for "+h.table+" ⏸")}
+function recallHold(id){const i=DB.holds.findIndex(h=>h.id===id);if(i<0)return;const h=DB.holds.splice(i,1)[0];
+ pos.cart=h.items;pos.table=h.table;pos.cust=h.customer;pos.mobile=h.mobile||"";
+ const t=DB.tables.find(x=>x.name===h.table);if(t&&t.holdId===id){t.holdId=null;if(t.status==="occupied")t.status="free"}save();go("pos");toast("Recalled "+h.table+" order")}
+function upsertCustomer(name,mobile,total){let c=DB.customers.find(x=>(mobile&&x.mobile===mobile)||x.name.toLowerCase()===name.toLowerCase());
+ if(!c){c={id:uid("c"),name,mobile,points:0,visits:0,spent:0};DB.customers.push(c)}c.visits++;c.spent+=total;c.points+=Math.floor(total/100);if(mobile)c.mobile=mobile;return c}
+function checkout(){const T=cartTotals();if(!pos.cart.length)return;
+ const pay={Cash:+pos.pay.Cash||0,UPI:+pos.pay.UPI||0,Card:+pos.pay.Card||0},paid=pay.Cash+pay.UPI+pay.Card;
+ if(paid<T.total){if(!confirm("Payment "+inr(paid)+" is less than total "+inr(T.total)+". Collect full amount as Cash and complete?"))return;pay.Cash+=T.total-paid}
+ const b={id:uid("b"),no:DB.billSeq++,date:todayStr(0),time:new Date().toTimeString().slice(0,5),items:JSON.parse(JSON.stringify(pos.cart)),
+  sub:T.sub,disc:T.disc,gst:T.gst,total:T.total,pay,table:pos.table,customer:pos.cust||"Walk-in Guest",mobile:pos.mobile,status:"Completed",by:user.name};
+ DB.bills.push(b);upsertCustomer(b.customer,b.mobile,b.total);
+ const t=DB.tables.find(x=>x.name===pos.table);if(t){t.status="free";t.holdId=null;t.billId=null}
+ pos.cart=[];pos.disc=0;pos.pay={Cash:"",UPI:"",Card:""};pos.cust="";pos.mobile="";save();render();toast("Bill #"+b.no+" completed ✅ "+inr(b.total));printBill(b.id)}
+/* ---------- Tables ---------- */
+function vTables(){$("#view").innerHTML=`<div class="row" style="margin-bottom:12px"><span class="badge">🟢 Free</span><span class="badge gold">🟡 Occupied (order held)</span><span class="badge red">🔴 Billed (payment pending)</span></div>
+ <div class="tableGrid">${DB.tables.map(t=>{const h=DB.holds.find(x=>x.id===t.holdId),b=DB.bills.find(x=>x.id===t.billId);
+  return`<button class="tbl ${t.status}" onclick="tableTap('${t.id}')"><b>${t.name}</b> <span class="small mut">${t.seats} seats</span><br>
+  <span class="badge ${t.status==="free"?"":t.status==="occupied"?"gold":"red"}">${t.status}</span>
+  <div class="small" style="margin-top:8px">${h?esc(h.customer)+" · "+inr(h.items.reduce((a,x)=>a+x.price*x.qty,0)):b?esc(b.customer)+" · "+inr(b.total):"Tap to start order"}</div></button>`}).join("")}</div>`}
+function tableTap(id){const t=DB.tables.find(x=>x.id===id);
+ if(t.status==="free"){pos.table=t.name;go("pos");toast("New order for "+t.name);return}
+ if(t.status==="occupied"&&t.holdId){recallHold(t.holdId);return}
+ if(t.status==="billed"){const b=DB.bills.find(x=>x.id===t.billId);if(!b){t.status="free";save();render();return}
+  if(user.role==="Waiter"){toast("Bill #"+b.no+" — cashier will collect "+inr(b.total));return}
+  openModal(`<h2>Collect payment — ${t.name}</h2><p>Bill #${b.no} · ${esc(b.customer)}<br>${b.items.map(x=>esc(x.name)+" × "+x.qty).join("<br>")}</p>
+   <div class="totRow grand"><span>Total</span><span>${inr(b.total)}</span></div>
+   <div style="margin:12px 0">${selFld("mode","Payment mode",[["Cash","Cash"],["UPI","UPI"],["Card","Card"]],"UPI")}</div>
+   ${formBtns(`collectBilled('${b.id}')`,"Collect & complete")}`)}}
+function collectBilled(id){const b=DB.bills.find(x=>x.id===id);b.pay[fv("mode")]=b.total;b.status="Completed";
+ upsertCustomer(b.customer,b.mobile,b.total);const t=DB.tables.find(x=>x.billId===id);if(t){t.status="free";t.billId=null}
+ save();closeModal();render();toast("Bill #"+b.no+" paid & completed ✅");printBill(id)}
+/* ---------- Bills + print ---------- */
+function vBills(){$("#view").innerHTML=`<div class="card"><div class="tblWrap"><table><tr><th>Bill</th><th>Date</th><th>Customer / Table</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr>
+ ${[...DB.bills].sort((a,b)=>b.no-a.no).slice(0,60).map(b=>`<tr><td><b>#${b.no}</b>${b.edited?'<br><span class="badge gold">edited</span>':""}</td><td>${fmtD(b.date)}<br><span class="mut small">${b.time}</span></td>
+ <td>${esc(b.customer)}<br><span class="mut small">${esc(b.table)}</span></td><td>${b.items.map(x=>esc(x.name)+" ×"+x.qty).join("<br>")}</td>
+ <td><b>${inr(b.total)}</b><br><span class="mut small">GST ${inr(b.gst)}</span></td>
+ <td>${Object.entries(b.pay).filter(([,v])=>v>0).map(([k,v])=>k+" "+inr(v)).join("<br>")||"—"}</td>
+ <td><span class="badge ${b.status==="Completed"?"":"gold"}">${b.status}</span></td>
+ <td><div class="row"><button class="btn ghost sm" onclick="printBill('${b.id}')">🖨 Print</button>
+ ${user.role==="Admin"?`<button class="btn ghost sm" onclick="editBill('${b.id}')">Edit</button><button class="btn danger sm" onclick="delBill('${b.id}')">Delete</button>`:""}</div></td></tr>`).join("")}</table></div></div>`}
+function printBill(id){const b=DB.bills.find(x=>x.id===id);if(!b)return;
+ $("#printArea").innerHTML=`<div style="text-align:center"><b style="font-size:16px">PLATES HOTEL</b><br>Multi-cuisine Restaurant<br>Nagercoil<br>------------------------------</div>
+ Bill #${b.no} &nbsp; ${fmtD(b.date)} ${b.time}<br>${esc(b.table)} · ${esc(b.customer)}${b.mobile?" · "+esc(b.mobile):""}<br>------------------------------
+ <table>${b.items.map(x=>`<tr><td>${esc(x.name)}<br><span>${deptName(x.dept)}</span></td><td>${x.qty}×${x.price}</td><td style="text-align:right">${x.qty*x.price}</td></tr>`).join("")}</table>------------------------------
+ <table><tr><td>Subtotal</td><td style="text-align:right">${b.sub}</td></tr>${b.disc?`<tr><td>Discount</td><td style="text-align:right">-${b.disc}</td></tr>`:""}
+ <tr><td>CGST 2.5% + SGST 2.5%</td><td style="text-align:right">${b.gst}</td></tr>
+ <tr><td><b>TOTAL</b></td><td style="text-align:right"><b>₹${b.total}</b></td></tr>
+ ${Object.entries(b.pay).filter(([,v])=>v>0).map(([k,v])=>`<tr><td>${k}</td><td style="text-align:right">${v}</td></tr>`).join("")}</table>
+ ------------------------------<div style="text-align:center">Thank you! Visit again 🙏<br><b>Powered by Z3Connect</b></div>`;
+ setTimeout(()=>window.print(),60)}
+function editBill(id){const b=DB.bills.find(x=>x.id===id);
+ openModal(`<h2>Edit bill #${b.no} (Admin)</h2><div class="formGrid">${fld("cust","Customer",b.customer)}${fld("disc","Discount ₹",b.disc,"number")}
+ <div class="full">${fld("reason","Reason for edit *","","text",'placeholder="e.g. customer complaint discount"')}</div></div>${formBtns(`saveBillEdit('${id}')`)}`)}
+function saveBillEdit(id){if(!fv("reason")){toast("Reason is required");return}const b=DB.bills.find(x=>x.id===id);
+ b.customer=fv("cust")||b.customer;b.disc=Math.max(0,Math.min(+fv("disc")||0,b.sub));const taxable=b.sub-b.disc;b.gst=Math.round(taxable*.05);b.total=taxable+b.gst;
+ b.edited=fv("reason");save();closeModal();render();toast("Bill #"+b.no+" updated ✓")}
+function delBill(id){openModal(`<h2>Delete bill (Admin)</h2><div class="formGrid"><div class="full">${fld("reason","Reason for deletion *")}</div></div>${formBtns(`confirmDelBill('${id}')`,"Delete bill")}`)}
+function confirmDelBill(id){if(!fv("reason")){toast("Reason is required");return}
+ DB.bills=DB.bills.filter(b=>b.id!==id);DB.tables.forEach(t=>{if(t.billId===id){t.billId=null;t.status="free"}});
+ save();closeModal();render();toast("Bill deleted ✓")}
+/* ---------- Menu ---------- */
+function vMenu(){const items=DB.menu.filter(m=>(menuDept==="all"||m.dept===menuDept)&&(m.name+" "+m.cat).toLowerCase().includes(menuQ.toLowerCase()));
+ $("#view").innerHTML=`<div class="row" style="margin-bottom:10px"><input class="inp grow" style="min-width:160px" placeholder="🔍 Search menu…" value="${esc(menuQ)}" oninput="menuQ=this.value;vMenu();const e=document.querySelector('#view .inp');e.focus();e.setSelectionRange(e.value.length,e.value.length)">
+ <button class="btn gold" onclick="menuForm()">+ Add dish</button></div>
+ <div class="tabs"><button class="tab ${menuDept==="all"?"on":""}" onclick="menuDept='all';vMenu()">All (${DB.menu.length})</button>
+ ${DB.depts.map(d=>`<button class="tab ${menuDept===d.id?"on":""}" onclick="menuDept='${d.id}';vMenu()">${esc(d.name)} (${DB.menu.filter(m=>m.dept===d.id).length})</button>`).join("")}</div>
+ <div class="menuGrid" style="margin-top:10px">${items.map(m=>`<div class="dish"><span class="emo">${m.emo}</span><b>${esc(m.name)}</b>
+  <span class="small mut">${deptName(m.dept)} · ${esc(m.cat)} · ${m.veg?"🟢 Veg":"🔴 Non-veg"}</span><br><b style="color:var(--em)">${inr(m.price)}</b>
+  ${m.avail?"":'<span class="badge red">Unavailable</span>'}
+  <div class="row" style="margin-top:9px"><button class="btn ghost sm" onclick="menuForm('${m.id}')">Edit</button>
+  <button class="btn ghost sm" onclick="toggleAvail('${m.id}')">${m.avail?"Hide":"Show"}</button>
+  <button class="btn danger sm" onclick="delMenu('${m.id}')">Delete</button></div></div>`).join("")||'<p class="mut">No dishes found.</p>'}</div>`}
+function menuForm(id){const m=DB.menu.find(x=>x.id===id)||{name:"",dept:DB.depts[0].id,cat:"Main Course",price:"",veg:true,emo:"🍽️"};
+ openModal(`<h2>${id?"Edit":"Add"} dish</h2><div class="formGrid"><div class="full">${fld("name","Dish name *",m.name)}</div>
+ ${selFld("dept","Department",DB.depts.map(d=>[d.id,d.name]),m.dept)}${fld("cat","Category",m.cat)}
+ ${fld("price","Price ₹ *",m.price,"number")}${fld("emo","Emoji",m.emo)}
+ ${selFld("veg","Type",[["1","🟢 Veg"],["0","🔴 Non-veg"]],m.veg?"1":"0")}</div>${formBtns(`saveMenu('${id||""}')`)}`)}
+function saveMenu(id){if(!fv("name")||!(+fv("price")>0)){toast("Dish name and valid price required");return}
+ const data={name:fv("name"),dept:fv("dept"),cat:fv("cat")||"General",price:+fv("price"),emo:fv("emo")||"🍽️",veg:fv("veg")==="1"};
+ if(id)Object.assign(DB.menu.find(x=>x.id===id),data);else DB.menu.push({id:uid("m"),avail:true,...data});
+ save();closeModal();render();toast("Dish saved ✓")}
+function toggleAvail(id){const m=DB.menu.find(x=>x.id===id);m.avail=!m.avail;save();render()}
+function delMenu(id){if(confirm("Delete this dish from menu?")){DB.menu=DB.menu.filter(m=>m.id!==id);save();render();toast("Dish deleted")}}
+/* ---------- Departments ---------- */
+function vDepts(){const admin=user.role==="Admin";
+ $("#view").innerHTML=`${admin?`<button class="btn gold" style="margin-bottom:12px" onclick="deptForm()">+ Create department</button>`:'<p class="mut small" style="margin-bottom:10px">View only — Admin manages departments.</p>'}
+ <div class="grid cols2">${DB.depts.map(d=>{const stock=DB.inventory.filter(i=>i.dept===d.id),val=stock.reduce((a,i)=>a+i.qty*i.cost,0);
+  let rev=0;doneBills().forEach(b=>b.items.forEach(x=>{if(x.dept===d.id)rev+=x.price*x.qty}));
+  return`<div class="card deptCard" style="border-top-color:${d.color}"><div class="row spread"><h3>${esc(d.name)}</h3><span class="badge" style="background:${d.color}22;color:${d.color}">${DB.menu.filter(m=>m.dept===d.id).length} dishes</span></div>
+  <p class="small mut" style="margin:6px 0">${esc(d.desc)}</p><p class="small">Head: <b>${esc(d.head)}</b></p>
+  <div class="f2" style="margin-top:10px"><div><div class="small mut">Sales (demo period)</div><b>${inr(rev)}</b></div>
+  <div><div class="small mut">Stock value</div><b>${inr(val)}</b> <span class="mut small">(${stock.length} items)</span></div></div>
+  ${admin?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="deptForm('${d.id}')">Edit</button><button class="btn danger sm" onclick="delDept('${d.id}')">Delete</button></div>`:""}</div>`}).join("")}</div>`}
+function deptForm(id){const d=DB.depts.find(x=>x.id===id)||{name:"",color:"#20483d",head:"",desc:""};
+ openModal(`<h2>${id?"Edit":"Create"} department</h2><div class="formGrid">${fld("name","Department name *",d.name)}${fld("head","Department head",d.head)}
+ <div><label>Colour</label><input class="inp" id="f_color" type="color" value="${d.color}" style="padding:4px"></div>
+ <div class="full"><label>Description</label><textarea class="inp" id="f_desc" rows="2">${esc(d.desc)}</textarea></div></div>${formBtns(`saveDept('${id||""}')`)}`)}
+function saveDept(id){if(!fv("name")){toast("Department name required");return}
+ const data={name:fv("name"),head:fv("head"),color:fv("color"),desc:fv("desc")};
+ if(id)Object.assign(DB.depts.find(x=>x.id===id),data);else DB.depts.push({id:uid("d"),...data});
+ save();closeModal();render();toast("Department saved ✓")}
+function delDept(id){if(DB.menu.some(m=>m.dept===id)||DB.inventory.some(i=>i.dept===id)){toast("Move its dishes/stock first — department not empty");return}
+ if(confirm("Delete this department?")){DB.depts=DB.depts.filter(d=>d.id!==id);save();render();toast("Department deleted")}}
+/* ---------- Inventory ---------- */
+function vInv(){const items=DB.inventory.filter(i=>invDept==="all"||i.dept===invDept);
+ const low=DB.inventory.filter(i=>i.qty<=i.min),expSoon=DB.inventory.filter(i=>i.expiry<=todayStr(-7));
+ $("#view").innerHTML=`
+ <div class="grid cols3" style="margin-bottom:14px">${DB.depts.map(d=>{const s=DB.inventory.filter(i=>i.dept===d.id);
+  return`<div class="card deptCard" style="border-top-color:${d.color}"><div class="small mut">${esc(d.name)} stock value</div><b style="font-size:20px">${inr(s.reduce((a,i)=>a+i.qty*i.cost,0))}</b><div class="small mut">${s.length} items · ${s.filter(i=>i.qty<=i.min).length} low</div></div>`}).join("")}</div>
+ ${(low.length||expSoon.length)?`<div class="card" style="margin-bottom:14px;border-color:var(--gold)"><h3>⚠️ Stock alerts</h3>
+  ${low.map(i=>`<p class="small" style="margin:5px 0">🔻 <b>${esc(i.name)}</b> (${deptName(i.dept)}) ${i.qty} ${i.unit} left, min ${i.min}</p>`).join("")}
+  ${expSoon.map(i=>`<p class="small" style="margin:5px 0">⏳ <b>${esc(i.name)}</b> expires ${fmtD(i.expiry)}</p>`).join("")}</div>`:""}
+ <div class="row" style="margin-bottom:10px"><button class="btn gold" onclick="invForm()">+ Add stock item</button>
+ <button class="btn" onclick="stockEntry()">📥 Stock in / out entry</button></div>
+ <div class="tabs"><button class="tab ${invDept==="all"?"on":""}" onclick="invDept='all';vInv()">All departments</button>
+ ${DB.depts.map(d=>`<button class="tab ${invDept===d.id?"on":""}" onclick="invDept='${d.id}';vInv()">${esc(d.name)}</button>`).join("")}</div>
+ <div class="card" style="margin-top:10px"><div class="tblWrap"><table><tr><th>Item</th><th>Department</th><th>Qty</th><th>Cost</th><th>Value</th><th>Supplier</th><th>Expiry</th><th></th></tr>
+ ${items.map(i=>`<tr><td><b>${esc(i.name)}</b>${i.qty<=i.min?' <span class="badge red">LOW</span>':""}</td><td><span class="badge" style="background:${deptColor(i.dept)}22;color:${deptColor(i.dept)}">${deptName(i.dept)}</span></td>
+ <td><b>${i.qty}</b> ${i.unit}<br><span class="mut small">min ${i.min}</span></td><td>${inr(i.cost)}/${i.unit}</td><td>${inr(i.qty*i.cost)}</td>
+ <td class="small">${esc(i.supplier)}</td><td class="${i.expiry<=todayStr(-7)?"":"mut"}">${fmtD(i.expiry)}</td>
+ <td><div class="row"><button class="btn ghost sm" onclick="stockEntry('${i.id}')">Entry</button><button class="btn ghost sm" onclick="invForm('${i.id}')">Edit</button></div></td></tr>`).join("")}</table></div></div>
+ <div class="card" style="margin-top:14px"><h3>Stock movement history</h3><div class="tblWrap"><table><tr><th>Date</th><th>Item</th><th>Department</th><th>Type</th><th>Qty</th><th>Note</th><th>By</th></tr>
+ ${[...DB.moves].reverse().slice(0,25).map(m=>`<tr><td>${fmtD(m.date)}</td><td><b>${esc(m.item)}</b></td><td>${deptName(m.dept)}</td>
+ <td><span class="badge ${m.type==="In"?"":m.type==="Wastage"?"red":"gold"}">${m.type}</span></td><td>${m.qty} ${m.unit}</td><td class="small">${esc(m.note)}</td><td class="small">${esc(m.by)}</td></tr>`).join("")}</table></div></div>`;
+}
+function invForm(id){const i=DB.inventory.find(x=>x.id===id)||{name:"",dept:invDept!=="all"?invDept:DB.depts[0].id,qty:"",unit:"kg",cost:"",supplier:"",expiry:todayStr(-30),min:5};
+ openModal(`<h2>${id?"Edit":"Add"} stock item</h2><div class="formGrid"><div class="full">${fld("name","Item name *",i.name)}</div>
+ ${selFld("dept","Department",DB.depts.map(d=>[d.id,d.name]),i.dept)}${fld("qty","Quantity *",i.qty,"number")}
+ ${selFld("unit","Unit",[["kg","kg"],["g","g"],["L","L"],["ml","ml"],["pc","pc"],["pack","pack"],["box","box"]],i.unit)}${fld("cost","Cost per unit ₹",i.cost,"number")}
+ ${fld("supplier","Supplier",i.supplier)}${fld("expiry","Expiry date",i.expiry,"date")}${fld("min","Minimum level",i.min,"number")}</div>${formBtns(`saveInv('${id||""}')`)}`)}
+function saveInv(id){if(!fv("name")||fv("qty")===""){toast("Item name and quantity required");return}
+ const data={name:fv("name"),dept:fv("dept"),qty:+fv("qty")||0,unit:fv("unit"),cost:+fv("cost")||0,supplier:fv("supplier"),expiry:fv("expiry")||todayStr(-30),min:+fv("min")||0};
+ if(id)Object.assign(DB.inventory.find(x=>x.id===id),data);
+ else{DB.inventory.push({id:uid("i"),...data});DB.moves.push({id:uid("v"),item:data.name,dept:data.dept,type:"In",qty:data.qty,unit:data.unit,date:todayStr(0),note:"Opening stock",by:user.name})}
+ save();closeModal();render();toast("Stock item saved ✓")}
+function stockEntry(id){openModal(`<h2>Stock entry</h2><div class="formGrid">
+ <div class="full">${selFld("item","Item (department-wise)",DB.inventory.map(i=>[i.id,i.name+" — "+deptName(i.dept)+" ("+i.qty+" "+i.unit+")"]),id||DB.inventory[0].id)}</div>
+ ${selFld("type","Entry type",[["In","📥 Stock In"],["Out","📤 Stock Out"],["Adjust","⚖️ Adjust (set qty)"],["Wastage","🗑️ Wastage"]],"In")}
+ ${fld("qty","Quantity *","","number")}<div class="full">${fld("note","Note / supplier / reason")}</div></div>${formBtns("saveEntry()","Save entry")}`)}
+function saveEntry(){const i=DB.inventory.find(x=>x.id===fv("item")),q=+fv("qty"),type=fv("type");
+ if(!i||!(q>0)){toast("Choose item and enter quantity");return}
+ if(type==="In")i.qty+=q;else if(type==="Adjust")i.qty=q;else{if(q>i.qty){toast("Only "+i.qty+" "+i.unit+" in stock");return}i.qty-=q}
+ DB.moves.push({id:uid("v"),item:i.name,dept:i.dept,type,qty:q,unit:i.unit,date:todayStr(0),note:fv("note")||"—",by:user.name});
+ save();closeModal();render();toast(type+" entry saved: "+i.name+" now "+i.qty+" "+i.unit+" ✓")}
+/* ---------- Customers ---------- */
+function vCust(){$("#view").innerHTML=`<button class="btn gold" style="margin-bottom:12px" onclick="custForm()">+ Add customer</button>
+ <div class="grid cols3">${DB.customers.map(c=>`<div class="card"><h3>${esc(c.name)}</h3><p class="small mut">${esc(c.mobile||"No mobile")}</p>
+ <div class="f3" style="margin:12px 0;text-align:center"><div><b>${c.visits}</b><div class="small mut">Visits</div></div>
+ <div><b>${inr(c.spent)}</b><div class="small mut">Spent</div></div><div><b style="color:var(--gold)">⭐ ${c.points}</b><div class="small mut">Points</div></div></div>
+ <div class="row"><button class="btn ghost sm" onclick="custHistory('${c.id}')">History</button><button class="btn ghost sm" onclick="custForm('${c.id}')">Edit</button></div></div>`).join("")}</div>`}
+function custForm(id){const c=DB.customers.find(x=>x.id===id)||{name:"",mobile:""};
+ openModal(`<h2>${id?"Edit":"Add"} customer</h2><div class="formGrid"><div class="full">${fld("name","Name *",c.name)}</div><div class="full">${fld("mobile","Mobile",c.mobile,"tel")}</div></div>${formBtns(`saveCust('${id||""}')`)}`)}
+function saveCust(id){if(!fv("name")){toast("Name required");return}
+ if(id)Object.assign(DB.customers.find(x=>x.id===id),{name:fv("name"),mobile:fv("mobile")});
+ else DB.customers.push({id:uid("c"),name:fv("name"),mobile:fv("mobile"),points:0,visits:0,spent:0});
+ save();closeModal();render();toast("Customer saved ✓")}
+function custHistory(id){const c=DB.customers.find(x=>x.id===id),bs=DB.bills.filter(b=>b.customer===c.name||(c.mobile&&b.mobile===c.mobile));
+ openModal(`<h2>${esc(c.name)}</h2><p class="small mut">${esc(c.mobile)} · ⭐ ${c.points} loyalty points · ${c.visits} visits · ${inr(c.spent)} spent</p>
+ <div class="tblWrap" style="margin-top:10px"><table><tr><th>Bill</th><th>Date</th><th>Items</th><th>Total</th></tr>
+ ${bs.sort((a,b)=>b.no-a.no).slice(0,15).map(b=>`<tr><td>#${b.no}</td><td>${fmtD(b.date)}</td><td class="small">${b.items.map(x=>esc(x.name)+" ×"+x.qty).join(", ")}</td><td><b>${inr(b.total)}</b></td></tr>`).join("")||'<tr><td colspan="4" class="mut">No purchases yet</td></tr>'}</table></div>
+ <button class="btn ghost" style="width:100%;margin-top:12px" onclick="closeModal()">Close</button>`)}
+/* ---------- Staff ---------- */
+function vStaff(){$("#view").innerHTML=`<button class="btn gold" style="margin-bottom:12px" onclick="staffForm()">+ Add staff</button>
+ <div class="card"><div class="tblWrap"><table><tr><th>Name</th><th>Role</th><th>Mobile</th><th>Permissions</th><th></th></tr>
+ ${DB.staff.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td><span class="badge gold">${s.role}</span></td><td>${esc(s.mobile)}</td>
+ <td class="small">${s.perms.map(p=>(MODULES.find(m=>m[0]===p)||[])[2]||p).join(", ")}</td>
+ <td><div class="row"><button class="btn ghost sm" onclick="staffForm('${s.id}')">Edit</button><button class="btn danger sm" onclick="delStaff('${s.id}')">Delete</button></div></td></tr>`).join("")}</table></div>
+ <p class="small mut" style="margin-top:10px">Demo login password for every role: <b>demo1234</b>. Locked modules are hidden from each role.</p></div>`}
+function staffForm(id){const s=DB.staff.find(x=>x.id===id)||{name:"",role:"Waiter",mobile:"",perms:ROLES.Waiter.mods};
+ openModal(`<h2>${id?"Edit":"Add"} staff</h2><div class="formGrid"><div class="full">${fld("name","Name *",s.name)}</div>
+ ${selFld("role","Role",Object.keys(ROLES).map(r=>[r,r]),s.role)}${fld("mobile","Mobile",s.mobile,"tel")}
+ <div class="full"><label>Module permissions</label><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+ ${MODULES.map(m=>`<label class="chk"><input type="checkbox" class="permChk" value="${m[0]}" ${s.perms.includes(m[0])?"checked":""}> ${m[2]}</label>`).join("")}</div></div></div>
+ ${formBtns(`saveStaff('${id||""}')`)}`)}
+function saveStaff(id){if(!fv("name")){toast("Name required");return}
+ const perms=[...document.querySelectorAll(".permChk:checked")].map(x=>x.value);
+ const data={name:fv("name"),role:fv("role"),mobile:fv("mobile"),perms};
+ if(id)Object.assign(DB.staff.find(x=>x.id===id),data);else DB.staff.push({id:uid("s"),...data});
+ save();closeModal();render();toast("Staff saved ✓")}
+function delStaff(id){if(confirm("Remove this staff member?")){DB.staff=DB.staff.filter(s=>s.id!==id);save();render();toast("Staff removed")}}
+/* ---------- Expenses ---------- */
+function vExp(){const tot=DB.expenses.reduce((a,e)=>a+e.amount,0);
+ $("#view").innerHTML=`<div class="row spread" style="margin-bottom:12px"><div class="card" style="padding:12px 18px"><span class="small mut">Total expenses (demo)</span><br><b style="font-size:22px">${inr(tot)}</b></div>
+ <button class="btn gold" onclick="expForm()">+ Add expense</button></div>
+ <div class="card"><div class="tblWrap"><table><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr>
+ ${[...DB.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${fmtD(e.date)}</td><td><b>${esc(e.name)}</b></td><td><span class="badge">${esc(e.cat)}</span></td>
+ <td><b>${inr(e.amount)}</b></td><td class="small mut">${esc(e.note)}</td><td><button class="btn danger sm" onclick="delExp('${e.id}')">Delete</button></td></tr>`).join("")}</table></div></div>`}
+function expForm(){openModal(`<h2>Add expense</h2><div class="formGrid"><div class="full">${fld("name","Expense name *")}</div>
+ ${selFld("cat","Category",[["Provisions","Provisions"],["Salaries","Salaries"],["Utilities","Utilities"],["Rent","Rent"],["Supplies","Supplies"],["Maintenance","Maintenance"],["Marketing","Marketing"],["Other","Other"]],"Provisions")}
+ ${fld("amount","Amount ₹ *","","number")}${fld("date","Date",todayStr(0),"date")}<div class="full">${fld("note","Note")}</div></div>${formBtns("saveExp()")}`)}
+function saveExp(){if(!fv("name")||!(+fv("amount")>0)){toast("Name and amount required");return}
+ DB.expenses.push({id:uid("e"),name:fv("name"),cat:fv("cat"),amount:+fv("amount"),date:fv("date")||todayStr(0),note:fv("note")});
+ save();closeModal();render();toast("Expense added ✓")}
+function delExp(id){DB.expenses=DB.expenses.filter(e=>e.id!==id);save();render();toast("Expense deleted")}
+/* ---------- Reports ---------- */
+function repRange(){const t=todayStr(0);
+ if(rep.period==="daily")return[t,t];if(rep.period==="weekly")return[todayStr(6),t];
+ if(rep.period==="monthly")return[todayStr(29),t];return[rep.from,rep.to]}
+function vReports(){const[from,to]=repRange();
+ const bs=doneBills().filter(b=>b.date>=from&&b.date<=to);
+ const sales=bs.reduce((a,b)=>a+b.total,0),gst=bs.reduce((a,b)=>a+b.gst,0),disc=bs.reduce((a,b)=>a+b.disc,0);
+ const exps=DB.expenses.filter(e=>e.date>=from&&e.date<=to),expTot=exps.reduce((a,e)=>a+e.amount,0);
+ const pay={Cash:0,UPI:0,Card:0};bs.forEach(b=>Object.keys(pay).forEach(k=>pay[k]+=b.pay[k]||0));
+ const deptRows=DB.depts.map(d=>{let rev=0,qty=0;const ord=new Set();
+  bs.forEach(b=>b.items.forEach(x=>{if(x.dept===d.id){rev+=x.price*x.qty;qty+=x.qty;ord.add(b.id)}}));
+  const itemRev=bs.reduce((a,b)=>a+b.items.reduce((s,x)=>s+x.price*x.qty,0),0)||1;
+  return{name:d.name,color:d.color,rev,qty,orders:ord.size,share:Math.round(rev/itemRev*100)}}).sort((a,b)=>b.rev-a.rev);
+ const foodMap={};DB.menu.forEach(m=>foodMap[m.name]={name:m.name,dept:deptName(m.dept),qty:0,rev:0});
+ bs.forEach(b=>b.items.forEach(x=>{if(!foodMap[x.name])foodMap[x.name]={name:x.name,dept:deptName(x.dept),qty:0,rev:0};foodMap[x.name].qty+=x.qty;foodMap[x.name].rev+=x.price*x.qty}));
+ const foods=Object.values(foodMap).sort((a,b)=>b.qty-a.qty);
+ window._repData={bs,deptRows,foods,from,to,sales,expTot,gst};
+ $("#view").innerHTML=`
+ <div class="tabs">${[["daily","Today"],["weekly","Last 7 days"],["monthly","Last 30 days"],["custom","Custom"]].map(p=>`<button class="tab ${rep.period===p[0]?"on":""}" onclick="rep.period='${p[0]}';vReports()">${p[1]}</button>`).join("")}</div>
+ ${rep.period==="custom"?`<div class="f2" style="max-width:420px;margin:8px 0"><div><label>From</label><input class="inp" type="date" value="${rep.from}" onchange="rep.from=this.value;vReports()"></div>
+ <div><label>To</label><input class="inp" type="date" value="${rep.to}" onchange="rep.to=this.value;vReports()"></div></div>`:""}
+ <p class="small mut" style="margin:6px 0 12px">${fmtD(from)} → ${fmtD(to)} · ${bs.length} completed bills</p>
+ <div class="grid kpis">
+  <div class="card kpi"><div class="t">Sales</div><div class="v">${inr(sales)}</div><div class="small mut">avg ${inr(bs.length?sales/bs.length:0)}</div></div>
+  <div class="card kpi"><div class="t">Expenses</div><div class="v">${inr(expTot)}</div><div class="small mut">${exps.length} entries</div></div>
+  <div class="card kpi"><div class="t">Profit</div><div class="v" style="color:${sales-expTot>=0?"var(--em)":"var(--red)"}">${inr(sales-expTot)}</div><div class="small mut">sales − expenses</div></div>
+  <div class="card kpi"><div class="t">GST collected</div><div class="v">${inr(gst)}</div><div class="small mut">discounts ${inr(disc)}</div></div></div>
+ <div class="row" style="margin:14px 0"><button class="btn" onclick="exportCSV()">⬇ Export CSV</button><button class="btn ghost" onclick="printReport()">🖨 Print report</button></div>
+ <div class="card"><h3>🏬 Department-wise sales</h3><div style="margin-top:10px">${bars(deptRows.map(d=>[d.name+" · "+d.share+"%",d.rev,d.color,inr(d.rev)]))}</div>
+ <div class="tblWrap"><table><tr><th>Department</th><th>Revenue</th><th>Orders</th><th>Items sold</th><th>Share</th></tr>
+ ${deptRows.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${inr(d.rev)}</td><td>${d.orders}</td><td>${d.qty}</td><td><span class="badge gold">${d.share}%</span></td></tr>`).join("")}</table></div></div>
+ <div class="grid cols2" style="margin-top:14px">
+  <div class="card"><h3>🏆 Highest sold foods</h3><div style="margin-top:10px">${bars(foods.slice(0,8).map(f=>[f.name,f.qty,null,f.qty+" · "+inr(f.rev)]))}</div></div>
+  <div class="card"><h3>📉 Least sold foods</h3><div style="margin-top:10px">${bars([...foods].reverse().slice(0,8).map(f=>[f.name,f.qty,"#9e554d",f.qty+" · "+inr(f.rev)]))}</div>
+  <p class="small mut">Consider offers or menu changes for slow movers.</p></div></div>
+ <div class="grid cols2" style="margin-top:14px">
+  <div class="card"><h3>💳 Payment modes</h3><div style="margin-top:10px">${bars(Object.entries(pay).map(([k,v])=>[k,v,null,inr(v)]))}</div></div>
+  <div class="card"><h3>🧾 Full food ranking</h3><div class="tblWrap" style="max-height:340px;overflow-y:auto"><table><tr><th>#</th><th>Food</th><th>Dept</th><th>Qty</th><th>Revenue</th></tr>
+  ${foods.map((f,i)=>`<tr><td>${i+1}</td><td><b>${esc(f.name)}</b></td><td>${esc(f.dept)}</td><td>${f.qty}</td><td>${inr(f.rev)}</td></tr>`).join("")}</table></div></div></div>`;
+}
+function exportCSV(){const r=window._repData;if(!r)return;
+ let csv="Plates Hotel Report,"+r.from+" to "+r.to+"\n\nDepartment,Revenue,Orders,Items,Share%\n"
+ +r.deptRows.map(d=>[d.name,d.rev,d.orders,d.qty,d.share].join(",")).join("\n")
+ +"\n\nFood,Department,Qty Sold,Revenue\n"+r.foods.map(f=>['"'+f.name+'"',f.dept,f.qty,f.rev].join(",")).join("\n")
+ +"\n\nBill,Date,Customer,Table,Subtotal,Discount,GST,Total\n"
+ +r.bs.map(b=>[b.no,b.date,'"'+b.customer+'"',b.table,b.sub,b.disc,b.gst,b.total].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="plates-hotel-report.csv";a.click();toast("CSV downloaded ⬇")}
+function printReport(){const r=window._repData;if(!r)return;
+ $("#printArea").innerHTML=`<div style="text-align:center"><b style="font-size:15px">PLATES HOTEL — REPORT</b><br>${fmtD(r.from)} to ${fmtD(r.to)}</div>------------------------------
+ Sales ${inr(r.sales)} · Expenses ${inr(r.expTot)} · Profit ${inr(r.sales-r.expTot)} · GST ${inr(r.gst)}<br>------------------------------<b>Departments</b>
+ <table>${r.deptRows.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.orders} orders</td><td style="text-align:right">${inr(d.rev)} (${d.share}%)</td></tr>`).join("")}</table>------------------------------<b>Top foods</b>
+ <table>${r.foods.slice(0,10).map(f=>`<tr><td>${esc(f.name)}</td><td style="text-align:right">${f.qty} sold · ${inr(f.rev)}</td></tr>`).join("")}</table>`;
+ setTimeout(()=>window.print(),60)}
+renderLogin();
+</script>
+</body></html>
